@@ -1,0 +1,16 @@
+type status = Todo | Done | Cancelled  (** The status of the item. *)
+
+type t = { text : string; status : status; date_created : Datetime.t }
+(** The item type. *)
+
+val create : string -> t
+(** Create a new todolist item. *)
+
+val complete : t -> t
+(** Change the status of an item to `Done`. *)
+
+val cancel : t -> t
+(** Change the status of an item to `Cancelled`. *)
+
+val to_string : t -> string
+(** Returns a formatted string showing the item status and text. *)

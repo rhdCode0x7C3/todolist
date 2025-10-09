@@ -1,0 +1,8 @@
+type t
+(** A collection of items. *)
+
+val read : unit -> t
+(** Read the full collection of items. *)
+
+val to_strings : t -> string list
+(** Convert the items to a list of formatted strings. *)
