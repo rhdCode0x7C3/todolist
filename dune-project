@@ -7,20 +7,19 @@
 (source
  (github username/reponame))
 
-(authors "Author Name <author@example.com>")
+(authors "rhdCode0x7C3")
 
-(maintainers "Maintainer Name <maintainer@example.com>")
+(maintainers "rhdCode0x7C3")
 
-(license LICENSE)
+(license MIT)
 
 (documentation https://url/to/documentation)
 
 (package
  (name todolist)
- (synopsis "A short synopsis")
- (description "A longer description")
+ (synopsis "A simple todo list app for learning purposes")
  (depends ocaml)
  (tags
-  ("add topics" "to describe" your project)))
+  ("todo" "list" your project)))
 
 ; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html
