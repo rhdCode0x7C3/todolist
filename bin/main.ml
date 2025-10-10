@@ -1,3 +1,7 @@
 open Todolist
 
-let () = Collection.read () |> Collection.to_strings |> List.iter print_endline
+let todolist = Collection.read ()
+
+let () =
+  todolist |> Collection.to_strings |> List.iter print_endline;
+  Collection.write todolist

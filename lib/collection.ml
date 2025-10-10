@@ -1,3 +1,5 @@
+open Core
+
 type t = Item.t list [@@deriving sexp]
 
 let mylist : t =
@@ -13,9 +15,10 @@ let mylist : t =
 
 (* val read : Item.status option -> t *)
 let read () = mylist
-let to_strings t = List.map (fun item -> Item.to_string item) t
+let to_strings t = List.map ~f:(fun item -> Item.to_string item) t
 
-(* let write list to_file = *)
-(*   let oc = Out_channel.open_text to_file in *)
-(*   Out_channel.output_string oc list; *)
-(*   Out_channel.close oc *)
+let write list =
+  let oc = Out_channel.stdout in
+  let sexp = sexp_of_t list in
+  Sexplib.Sexp.output_hum oc sexp;
+  Out_channel.close oc

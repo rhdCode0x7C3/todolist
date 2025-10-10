@@ -4,5 +4,7 @@ type t
 val read : unit -> t
 (** Read the full collection of items. *)
 
+val write : t -> unit
+
 val to_strings : t -> string list
 (** Convert the items to a list of formatted strings. *)

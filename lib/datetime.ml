@@ -2,6 +2,11 @@ open Base
 
 type t = Unix.tm
 
+let to_float t =
+  let f, _ = Unix.mktime t in
+  f
+
+let of_float f = Unix.gmtime f
 let now () = Unix.localtime (Unix.time ())
 let year t = t.Unix.tm_year + 1900
 let month t = t.Unix.tm_mon + 1
