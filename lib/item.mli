@@ -1,6 +1,11 @@
 type status = Todo | Done | Cancelled  (** The status of the item. *)
 
-type t = { text : string; status : status; date_created : Datetime.t }
+type t = {
+  uuid : Uuidm.t;
+  text : string;
+  status : status;
+  date_created : Datetime.t;
+}
 (** The item type. *)
 
 val create : string -> t

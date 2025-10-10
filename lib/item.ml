@@ -1,17 +1,30 @@
-(* Disable compiler warnings for unused types - remove this eventually! *)
-(* [@@@warning "-37"] *)
+open Base
 
-type status = Todo | Done | Cancelled
-type t = { text : string; status : status; date_created : Datetime.t }
+type status = Todo | Done | Cancelled [@@deriving sexp]
 
-let create s = { status = Todo; text = s; date_created = Datetime.now () }
+let string_of_uuid uuid = Uuidm.to_string uuid
+
+type t = {
+  uuid : string;
+  text : string;
+  status : status;
+  date_created : Datetime.t;
+}
+[@@deriving sexp]
+
+let create s =
+  let uuid =
+    () |> Uuidm.v4_gen (Stdlib.Random.State.make_self_init ()) |> string_of_uuid
+  in
+  { uuid; status = Todo; text = s; date_created = Datetime.now () }
+
 let complete t = { t with status = Done }
 let cancel t = { t with status = Cancelled }
 
-let to_string item =
+let to_string t =
   let status_string =
-    match item.status with Todo -> "" | Done -> "" | Cancelled -> "󰜺"
+    match t.status with Todo -> "" | Done -> "" | Cancelled -> "󰜺"
   in
   Printf.sprintf "%s    %s    %s" status_string
-    (Datetime.formatted_date item.date_created)
-    item.text
+    (Datetime.formatted_date t.date_created)
+    t.text
