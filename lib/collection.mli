@@ -1,7 +1,7 @@
 type t
 (** A collection of items. *)
 
-val read : fn:string -> t
+val read : string -> t
 (** Read the full collection of items from a file. *)
 
 val write : fn:string -> t -> unit

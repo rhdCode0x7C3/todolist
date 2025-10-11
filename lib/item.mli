@@ -1,4 +1,7 @@
-type status = Todo | Done | Cancelled  (** The status of the item. *)
+type status =
+  | Todo
+  | Done of float
+  | Cancelled of float  (** The status of the item. *)
 
 type t = { uuid : string; text : string; status : status; date_created : float }
 [@@deriving sexp]

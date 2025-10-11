@@ -1,4 +1,4 @@
 (library
  (name todolist)
  (preprocess (pps ppx_sexp_conv))
- (libraries base core uuidm unix))
+ (libraries base core core_unix.sys_unix uuidm unix cmdliner))

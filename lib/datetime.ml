@@ -27,5 +27,5 @@ let month_name = function
   | 12 -> "December"
   | _ -> failwith "Not a valid month number."
 
-let formatted_date t =
+let format_date t =
   Printf.sprintf "%02d %s %04d" (mday t) (month_name @@ month t) (year t)

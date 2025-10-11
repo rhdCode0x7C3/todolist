@@ -1,7 +1,6 @@
+open Base
 open Todolist
+open Cmdliner
 
-let todolist = Collection.read ~fn:"todolist"
-
-let () =
-  todolist |> Collection.to_strings |> List.iter print_endline;
-  Collection.write ~fn:"todolist" todolist
+let main () = Cmd.eval Commands.main_cmd
+let () = if !Sys.interactive then () else Stdlib.exit (main ())
