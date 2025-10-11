@@ -1,3 +1,5 @@
+open Base
+
 type t
 (** A collection of items. *)
 
@@ -9,3 +11,5 @@ val write : fn:string -> t -> unit
 
 val to_strings : t -> string list
 (** Convert the items to a list of formatted strings. *)
+
+val add : Item.t -> t -> t

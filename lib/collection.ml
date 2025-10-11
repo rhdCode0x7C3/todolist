@@ -18,11 +18,13 @@ let read fn =
       t_of_sexp sexp
   | _ -> default_list
 
-let to_strings t = List.map ~f:(fun item -> Item.to_string item) t
-(* TODO: extend this to allow filtering the list *)
-
 let write ~fn list =
   let oc = Out_channel.create fn in
   let sexp = sexp_of_t list in
   Sexplib.Sexp.output_hum oc sexp;
   Out_channel.close oc
+
+let to_strings t = List.map ~f:(fun item -> Item.to_string item) t
+(* TODO: extend this to allow filtering the list *)
+
+let add item collection = item :: collection
