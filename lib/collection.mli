@@ -6,7 +6,7 @@ type t
 val read : string -> t
 (** Read the full collection of items from a file. *)
 
-val write : fn:string -> t -> unit
+val write : string -> t -> unit
 (** Write the full collection to a file. *)
 
 val to_strings : t -> string list
