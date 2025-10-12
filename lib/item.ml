@@ -3,6 +3,12 @@ open Base
 type status = Todo | Done of Datetime.t | Cancelled of Datetime.t
 [@@deriving sexp, equal]
 
+let pp_status fmt status =
+  match status with
+  | Todo -> Stdlib.Format.fprintf fmt "Todo"
+  | Done dt -> Stdlib.Format.fprintf fmt "Done %a" Datetime.pp dt
+  | Cancelled dt -> Stdlib.Format.fprintf fmt "Cancelled %a" Datetime.pp dt
+
 type t = {
   uuid : Uuid.t;
   text : string;
@@ -18,26 +24,13 @@ let create ?(now = Datetime.now) s =
 let complete t = { t with status = Done (Datetime.now ()) }
 let cancel t = { t with status = Cancelled (Datetime.now ()) }
 
-let to_string t =
-  let status_string =
-    match t.status with Todo -> "" | Done _ -> "" | Cancelled _ -> "󰜺"
-  in
-  Printf.sprintf "%s    %s    %s" status_string
-    (t.date_created |> Datetime.format_date)
-    t.text
-
 let pp fmt t =
   Stdlib.Format.fprintf fmt
     " uuid         : %s\n\
     \ text         : %s\n\
-    \ status       : %s\n\
-    \ date_created : %s\n"
-    (Uuid.to_string t.uuid) t.text
-    (match t.status with
-    | Todo -> "Todo"
-    | Done dt -> Datetime.format_date ~long:true dt
-    | Cancelled dt -> Datetime.format_date ~long:true dt)
-    (Datetime.format_date ~long:true t.date_created)
+    \ status       : %a\n\
+    \ date_created : %a\n"
+    (Uuid.to_string t.uuid) t.text pp_status t.status Datetime.pp t.date_created
 
 let equal t1 t2 =
   Uuid.eq t1.uuid t2.uuid

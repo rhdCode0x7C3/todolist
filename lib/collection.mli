@@ -9,7 +9,7 @@ val read : string -> t
 val write : string -> t -> unit
 (** Write the full collection to a file. *)
 
-val to_strings : t -> string list
+(* val to_strings : t -> string list *)
 (** Convert the items to a list of formatted strings. *)
 
 val add : Item.t -> t -> t

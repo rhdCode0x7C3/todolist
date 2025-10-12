@@ -23,9 +23,6 @@ val complete : t -> t
 val cancel : t -> t
 (** Change the status of an item to `Cancelled`. *)
 
-val to_string : t -> string
-(** Returns a formatted string showing the item status and text. *)
-
 val pp : Formatter.t -> t -> unit
 (** Pretty printer for testing. *)
 
