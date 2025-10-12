@@ -1,6 +1,6 @@
 (lang dune 3.20)
 
-(name todolist)
+(name collections)
 
 (generate_opam_files true)
 
@@ -16,9 +16,9 @@
 (documentation https://url/to/documentation)
 
 (package
- (name todolist)
+ (name collections)
  (synopsis "A simple todo list app for learning purposes")
- (depends ocaml)
+ (depends ocaml (alcotest :with-test))
  (tags
   ("todo" "list" your project)))
 

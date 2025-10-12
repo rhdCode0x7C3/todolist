@@ -1,2 +1,7 @@
 (test
- (name test_todolist))
+  (name datetime)
+  (libraries base alcotest collections))
+
+(test
+  (name item)
+  (libraries base alcotest collections))

@@ -30,5 +30,5 @@ let add_cmd =
 
 let main_cmd =
   Cmd.group
-    (Cmd.info "todolist" ~doc:"A simple todo list app")
+    (Cmd.info "collections" ~doc:"A simple todo list app")
     [ print_collection_cmd; add_cmd ]

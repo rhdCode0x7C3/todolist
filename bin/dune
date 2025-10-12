@@ -1,4 +1,4 @@
 (executable
- (public_name todolist)
+ (public_name collections)
  (name main)
- (libraries todolist))
+ (libraries collections))
