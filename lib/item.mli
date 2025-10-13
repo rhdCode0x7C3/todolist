@@ -1,15 +1,9 @@
 open Base
 
-type status =
-  | Todo
-  | Done of Datetime.t
-  | Cancelled of Datetime.t  (** The status of the item. *)
-
 type t = {
   uuid : Uuid.t;
   text : string;
-  status : status;
-  date_created : Datetime.t;
+  status : Status.t;
 }
 [@@deriving sexp]
 (** The item type. *)
@@ -17,10 +11,10 @@ type t = {
 val create : ?now:(unit -> Datetime.t) -> string -> t
 (** Create a new todolist item. *)
 
-val complete : t -> t
+val complete : ?now:(unit -> Datetime.t) -> t -> t
 (** Change the status of an item to `Done`. *)
 
-val cancel : t -> t
+val cancel : ?now:(unit -> Datetime.t) -> t -> t
 (** Change the status of an item to `Cancelled`. *)
 
 val pp : Formatter.t -> t -> unit

@@ -2,8 +2,14 @@ open Base
 
 type t [@@deriving sexp]
 
-val of_string : string -> t
-val to_string : t -> string
+(* Test & debug *)
 val compare : t -> t -> int
-val eq : t -> t -> bool
+val equal : t -> t -> bool
+val pp : Formatter.t -> t -> unit
+
+(* API *)
 val gen : unit -> t
+(** Generate a new UUID *)
+
+val to_string : t -> string
+val of_string : string -> t

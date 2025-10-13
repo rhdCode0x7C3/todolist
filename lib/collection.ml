@@ -10,6 +10,7 @@ let default_list =
     Item.create "And I'm a cancelled item" |> Item.cancel;
   ]
 
+(* API functions *)
 let read fn =
   match Sys_unix.file_exists fn with
   | `Yes ->

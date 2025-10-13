@@ -1,39 +1,23 @@
 open Base
 
-type status = Todo | Done of Datetime.t | Cancelled of Datetime.t
-[@@deriving sexp, equal]
+type t = { uuid : Uuid.t; text : string; status : Status.t } [@@deriving sexp]
 
-let pp_status fmt status =
-  match status with
-  | Todo -> Stdlib.Format.fprintf fmt "Todo"
-  | Done dt -> Stdlib.Format.fprintf fmt "Done %a" Datetime.pp dt
-  | Cancelled dt -> Stdlib.Format.fprintf fmt "Cancelled %a" Datetime.pp dt
-
-type t = {
-  uuid : Uuid.t;
-  text : string;
-  status : status;
-  date_created : Datetime.t;
-}
-[@@deriving sexp]
-
-let create ?(now = Datetime.now) s =
-  let uuid = Uuid.gen () in
-  { uuid; status = Todo; text = s; date_created = now () }
-
-let complete t = { t with status = Done (Datetime.now ()) }
-let cancel t = { t with status = Cancelled (Datetime.now ()) }
-
+(* Test & debug *)
 let pp fmt t =
   Stdlib.Format.fprintf fmt
-    " uuid         : %s\n\
-    \ text         : %s\n\
-    \ status       : %a\n\
-    \ date_created : %a\n"
-    (Uuid.to_string t.uuid) t.text pp_status t.status Datetime.pp t.date_created
+    " uuid         : %s\n text         : %s\n status       : %a\n "
+    (Uuid.to_string t.uuid) t.text Status.pp t.status
 
 let equal t1 t2 =
-  Uuid.eq t1.uuid t2.uuid
+  Uuid.equal t1.uuid t2.uuid
   && String.equal t1.text t2.text
-  && equal_status t1.status t2.status
-  && Datetime.equal t1.date_created t2.date_created
+  && Status.equal t1.status t2.status
+
+(* API*)
+let create ?(now = Datetime.now) text =
+  let uuid = Uuid.gen () in
+  let status : Status.t = Todo (now ()) in
+  { uuid; status; text }
+
+let complete ?(now = Datetime.now) t = { t with status = Done (now ()) }
+let cancel ?(now = Datetime.now) t = { t with status = Cancelled (now ()) }

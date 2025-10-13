@@ -1,6 +1,11 @@
 # Todolist
 A simple todo list app for OCaml learning purposes.
 
+## Housekeeping
+- [ ] Consistent format for all modules and interfaces
+-- [ ] All interfaces and modules to follow: - type : debug/test functions :
+serialization functions : api functions
+
 ## MVP
 - [ ] Finalize the `item` record structure
 - [ ] Generate local keys for the filtered displayed list, so the user can
