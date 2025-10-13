@@ -10,15 +10,18 @@ let default_list =
     Item.create "And I'm a cancelled item" |> Item.cancel;
   ]
 
+type read_error = Parse_error | Permission_denied
+
 (* API functions *)
 let read path =
   let parse ic =
-    try Ok (Sexp.input_sexp ic |> t_of_sexp) with _ -> Error "bad read"
+    try Ok (Sexp.input_sexp ic |> t_of_sexp) with _ -> Error Parse_error
   in
   let path = Path.to_string path in
   match Sys_unix.file_exists path with
   | `Yes -> In_channel.with_file ~f:(fun ic -> parse ic) path
-  | _ -> Ok default_list
+  | `No -> Ok default_list
+  | `Unknown -> Error Permission_denied
 
 let write path collection =
   let path = Path.to_string path in
