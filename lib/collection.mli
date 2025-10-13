@@ -1,6 +1,6 @@
 open Base
 
-type t
+type t = Item.t list
 (** A collection of items. *)
 
 (* API *)

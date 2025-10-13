@@ -5,8 +5,7 @@ open Cmdliner.Term
 (* Print the collection to the console. *)
 let print_collection_cmd =
   let print_collection () =
-    "collection" |> Collection.read |> Collection.to_strings
-    |> List.iter ~f:Stdio.print_endline
+    "collection" |> Collection.read |> Display.collection |> Stdio.print_endline
   in
   let term = Term.const print_collection $ Term.const () in
   Cmd.v (Cmd.info ~doc:"Print a collection of items to the console" "list") term
