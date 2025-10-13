@@ -13,7 +13,7 @@ let print_collection_cmd =
 (* Add a new item to the collection. *)
 let add_cmd =
   let add s =
-    let fn = "todolist" in
+    let fn = "collection" in
     let collection = fn |> Collection.read in
     Collection.write fn (Collection.add (Item.create s) collection)
   in
