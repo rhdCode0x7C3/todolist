@@ -14,9 +14,9 @@ let default_list =
 let read fn =
   match Sys_unix.file_exists fn with
   | `Yes ->
-      let ic = In_channel.create fn in
-      let sexp = Sexplib.Sexp.input_sexp ic in
-      t_of_sexp sexp
+      In_channel.with_file
+        ~f:(fun ic -> Sexplib.Sexp.input_sexp ic |> t_of_sexp)
+        "collection"
   | _ -> default_list
 
 let write fn list =
