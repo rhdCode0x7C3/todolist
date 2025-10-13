@@ -5,7 +5,8 @@ open Cmdliner.Term
 (* Print the collection to the console. *)
 let print_collection_cmd =
   let print_collection () =
-    "collection" |> Collection.read |> Display.collection |> Stdio.print_endline
+    let collection, _ = Storage.load () in
+    Display.collection collection |> Stdio.print_endline
   in
   let term = Term.const print_collection $ Term.const () in
   Cmd.v (Cmd.info ~doc:"Print a collection of items to the console" "list") term
@@ -13,9 +14,10 @@ let print_collection_cmd =
 (* Add a new item to the collection. *)
 let add_cmd =
   let add s =
-    let fn = "collection" in
-    let collection = fn |> Collection.read in
-    Collection.write fn (Collection.add (Item.create s) collection)
+    let collection, path = Storage.load () in
+    let new_item = Item.create s in
+    let new_collection = Collection.add new_item collection in
+    Storage.save (new_collection, path)
   in
   let add_term =
     let add_main_term = Term.const add in

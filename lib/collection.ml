@@ -4,24 +4,28 @@ type t = Item.t list [@@deriving sexp]
 
 let default_list =
   [
-    Item.create "Welcome to todolist!";
-    Item.create "I'm a newly created item";
+    Item.create "Read the README";
+    Item.create "Try adding some items";
     Item.create "I'm a completed item" |> Item.complete;
     Item.create "And I'm a cancelled item" |> Item.cancel;
   ]
 
 (* API functions *)
-let read fn =
-  match Sys_unix.file_exists fn with
-  | `Yes ->
-      In_channel.with_file
-        ~f:(fun ic -> Sexplib.Sexp.input_sexp ic |> t_of_sexp)
-        "collection"
-  | _ -> default_list
+let read path =
+  let parse ic =
+    try Ok (Sexp.input_sexp ic |> t_of_sexp) with _ -> Error "bad read"
+  in
+  let path = Path.to_string path in
+  match Sys_unix.file_exists path with
+  | `Yes -> In_channel.with_file ~f:(fun ic -> parse ic) path
+  | _ -> Ok default_list
 
-let write fn list =
-  let oc = Out_channel.create fn in
-  let sexp = sexp_of_t list in
+let write path collection =
+  let path = Path.to_string path in
+  let parent_dir = Filename.dirname path in
+  Core_unix.mkdir_p parent_dir;
+  let oc = Out_channel.create path in
+  let sexp = sexp_of_t collection in
   Sexplib.Sexp.output_hum oc sexp;
   Out_channel.close oc
 
