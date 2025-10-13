@@ -1,0 +1,27 @@
+(((uuid 1842303f-f653-4e1b-91b6-1a153b67a532) (text "I made this here")
+  (status
+   (Todo
+    ((tm_sec 38) (tm_min 31) (tm_hour 11) (tm_mday 13) (tm_mon 9)
+     (tm_year 125) (tm_wday 1) (tm_yday 285) (tm_isdst true)))))
+ ((uuid 7fe2e142-af1d-4af9-8d06-cc588aeb0be2) (text "Welcome to todolist!")
+  (status
+   (Todo
+    ((tm_sec 38) (tm_min 31) (tm_hour 11) (tm_mday 13) (tm_mon 9)
+     (tm_year 125) (tm_wday 1) (tm_yday 285) (tm_isdst true)))))
+ ((uuid be3385da-9950-468c-9fe4-f2df07871969)
+  (text "I'm a newly created item")
+  (status
+   (Todo
+    ((tm_sec 38) (tm_min 31) (tm_hour 11) (tm_mday 13) (tm_mon 9)
+     (tm_year 125) (tm_wday 1) (tm_yday 285) (tm_isdst true)))))
+ ((uuid 4e02d278-9b90-408d-81d3-3e12ecb9d264) (text "I'm a completed item")
+  (status
+   (Done
+    ((tm_sec 38) (tm_min 31) (tm_hour 11) (tm_mday 13) (tm_mon 9)
+     (tm_year 125) (tm_wday 1) (tm_yday 285) (tm_isdst true)))))
+ ((uuid f73fdb74-85ab-4d84-bb64-a301c453f6ea)
+  (text "And I'm a cancelled item")
+  (status
+   (Cancelled
+    ((tm_sec 38) (tm_min 31) (tm_hour 11) (tm_mday 13) (tm_mon 9)
+     (tm_year 125) (tm_wday 1) (tm_yday 285) (tm_isdst true))))))
