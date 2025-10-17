@@ -1,4 +1,4 @@
-open Base
+open Core
 
 type t = { uuid : Uuid.t; text : string; status : Status.t } [@@deriving sexp]
 

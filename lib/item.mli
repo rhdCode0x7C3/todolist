@@ -1,11 +1,6 @@
-open Base
+open Core
 
-type t = {
-  uuid : Uuid.t;
-  text : string;
-  status : Status.t;
-}
-[@@deriving sexp]
+type t = { uuid : Uuid.t; text : string; status : Status.t } [@@deriving sexp]
 (** The item type. *)
 
 val create : ?now:(unit -> Datetime.t) -> string -> t

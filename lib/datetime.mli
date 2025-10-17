@@ -1,5 +1,3 @@
-open Base
-
 type t = Core_unix.tm [@@deriving sexp]
 
 (* Debug & test *)

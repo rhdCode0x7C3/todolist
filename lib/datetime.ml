@@ -1,4 +1,4 @@
-open Base
+open Core
 module U = Core_unix
 
 type t = U.tm [@@deriving sexp]

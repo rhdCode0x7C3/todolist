@@ -2,6 +2,7 @@ open Core
 
 type t = Item.t list [@@deriving sexp]
 
+(* Default collection which loads if no collection is found at Path.path *)
 let default_list =
   [
     Item.create "Read the README";
