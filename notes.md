@@ -21,3 +21,6 @@ So hopefully we're seperating concerns sensibly between modules:
   module Storage - co-ordination between Path and Collection to implement high-level load and save functions.
   So the rest of the program should only ever call into module Storage, and never directly use the Path and Collection APIs.
   I wonder if there's a way to control which modules can access another module's API?
+
+Removed these from module Paths:
+
