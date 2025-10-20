@@ -1,27 +1,14 @@
 open Core
 
 type t = Collection.t * Path.t
+type error = [ `Load | `Save ]
 
-let load path =
+let load ?(path = Config.get.data_path) =
+  let open Result in
   match path with
-  | Some p -> (
-      match Path.is_valid p with
-      | Ok p -> (
-          match Collection.read p with
-          | Ok col -> (col, p)
-          | Error _ ->
-              failwith
-                (Printf.sprintf "Failed to read the file at %s"
-                   (Path.to_string p)))
-      | Error _ ->
-          failwith
-            (Printf.sprintf "Failed to validate the path %s" (Path.to_string p))
-      )
-  | None -> failwith "No data path"
-
-(* let load () = *)
-(*   let paths = Path.paths () in *)
-(*   try_load paths *)
+  | Some path ->
+      map (Path.is_valid path >>= Collection.read) ~f:(fun c -> (c, path))
+  | None -> Error `Load
 
 let save t =
   let c, p = t in

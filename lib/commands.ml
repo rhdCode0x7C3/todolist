@@ -6,12 +6,11 @@ let exit_ok = 0
 
 (* Print the collection to the console. *)
 let cmd_list =
-  let print_collection () =
-    let collection, _ = Storage.load Config.get.data_path in
-    Display.collection collection |> Stdio.print_endline;
-    exit_ok
+  let list () =
+    let open Result in
+    map Storage.load ~f:(fun (c, _) -> c) >>= Display.collection
   in
-  let term = Term.const print_collection $ Term.const () in
+  let term = Term.const list $ Term.const () in
   Cmd.v (Cmd.info ~doc:"Print a collection of items to the console" "list") term
 
 (* Add a new item to the collection. *)

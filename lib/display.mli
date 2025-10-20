@@ -1,2 +1,4 @@
-val item : Item.t -> string
-val collection : Collection.t -> string
+type error = [ `Display ]
+
+val collection : Collection.t -> (unit, [> error]) Result.t
+

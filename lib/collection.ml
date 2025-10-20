@@ -2,6 +2,9 @@ open Core
 
 type t = Item.t list [@@deriving sexp]
 
+(* Errors *)
+type error = [ `Parser | `In_channel ]
+
 (* Default collection which loads if no collection is found at Path.path *)
 let default_list =
   [
@@ -11,18 +14,21 @@ let default_list =
     Item.create "And I'm a cancelled item" |> Item.cancel;
   ]
 
-type read_error = Parse_error | Permission_denied
-
-(* API functions *)
 let read path =
-  let parse ic =
-    try Ok (Sexp.input_sexp ic |> t_of_sexp) with _ -> Error Parse_error
+  let ic f p =
+    match In_channel.with_file ~f p with
+    | ic -> ic
+    | exception _ -> Error `In_channel
   in
-  let path = Path.to_string path in
-  match Sys_unix.file_exists path with
-  | `Yes -> In_channel.with_file ~f:(fun ic -> parse ic) path
-  | `No -> Ok default_list
-  | `Unknown -> Error Permission_denied
+  let sexp ic =
+    match Sexp.input_sexp ic with a -> Ok a | exception _ -> Error `In_channel
+  in
+  let collection sexp =
+    match t_of_sexp sexp with t -> Ok t | exception _ -> Error `Parser
+  in
+  let open Result in
+  let parse ic = sexp ic >>= collection in
+  ic (fun ic -> parse ic) path
 
 let write path collection =
   let path = Path.to_string path in

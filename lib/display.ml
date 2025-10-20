@@ -1,5 +1,7 @@
 open Core
 
+type error = [ `Display ]
+
 let item (item : Item.t) =
   let status = item.status in
   let status, date =
@@ -14,4 +16,4 @@ let item (item : Item.t) =
   in
   Printf.sprintf "%s %s %s" fdate item.text status
 
-let collection l = String.concat_lines (List.map ~f:item l)
+let collection l = Ok (String.concat_lines (List.map ~f:item l) |> print_endline)

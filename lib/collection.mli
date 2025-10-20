@@ -2,11 +2,11 @@ open Core
 
 type t = Item.t list
 (** A collection of items. *)
-
-type read_error = Parse_error | Permission_denied
+type error = [ `Parser | `In_channel ]
 
 (* API *)
-val read : Path.t -> (t,  read_error) Result.t
+
+val read : Path.t -> (t, [> error]) Result.t
 (** Read the full collection of items from a file. *)
 
 val write : Path.t -> t -> unit

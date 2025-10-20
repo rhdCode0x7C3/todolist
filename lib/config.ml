@@ -13,7 +13,9 @@ let xdg_path =
   Sys.getenv "XDG_DATA_HOME" >>= fun s ->
   Some
     (String.concat
-       [ (if is_dev_mode then "/tmp/" else ""); s; "/collections/collection" ]
+       [
+         (if is_dev_mode then "/tmp/" else ""); s; "/collections/my.collection";
+       ]
     |> Path.of_string)
 
 let fallback_path =
@@ -21,7 +23,11 @@ let fallback_path =
   Sys.getenv "HOME" >>= fun s ->
   Some
     (String.concat
-       [ (if is_dev_mode then "/tmp" else ""); s; "/.local/share/collections/" ]
+       [
+         (if is_dev_mode then "/tmp" else "");
+         s;
+         "/.local/share/collections/my.collection";
+       ]
     |> Path.of_string)
 
 let data_path = Option.merge xdg_path fallback_path ~f:(fun a _ -> a)
