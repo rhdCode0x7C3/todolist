@@ -22,5 +22,6 @@ So hopefully we're seperating concerns sensibly between modules:
   So the rest of the program should only ever call into module Storage, and never directly use the Path and Collection APIs.
   I wonder if there's a way to control which modules can access another module's API?
 
-Removed these from module Paths:
-
+Ok so I've started making this module Config. This evaluates XDG_DATA_HOME and
+HOME to generate default values for the data storage path. But I wonder if I
+should use native Cmdliner features to implement this functionality?

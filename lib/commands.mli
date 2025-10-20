@@ -1,3 +1,5 @@
 open Cmdliner
 
-val main_cmd : unit Cmd.t
+val cmd_list : int Cmd.t
+val cmd_add : int Cmd.t
+
