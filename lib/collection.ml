@@ -3,25 +3,25 @@ open Core
 type t = Item.t list [@@deriving sexp]
 
 (* Errors *)
-type error = [ `Parser | `In_channel ]
+type error = [ `Parser | `Sexp | `In_channel ]
 
 (* Default collection which loads if no collection is found at Path.path *)
-let default_list =
-  [
-    Item.create "Read the README";
-    Item.create "Try adding some items";
-    Item.create "I'm a completed item" |> Item.complete;
-    Item.create "And I'm a cancelled item" |> Item.cancel;
-  ]
+(* let default_list = *)
+(*   [ *)
+(*     Item.create "Read the README"; *)
+(*     Item.create "Try adding some items"; *)
+(*     Item.create "I'm a completed item" |> Item.complete; *)
+(*     Item.create "And I'm a cancelled item" |> Item.cancel; *)
+(*   ] *)
 
 let read path =
   let ic f p =
-    match In_channel.with_file ~f p with
+    match In_channel.with_file ~f (Path.to_string p) with
     | ic -> ic
     | exception _ -> Error `In_channel
   in
   let sexp ic =
-    match Sexp.input_sexp ic with a -> Ok a | exception _ -> Error `In_channel
+    match Sexp.input_sexp ic with a -> Ok a | exception _ -> Error `Sexp
   in
   let collection sexp =
     match t_of_sexp sexp with t -> Ok t | exception _ -> Error `Parser

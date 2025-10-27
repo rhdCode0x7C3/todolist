@@ -2,11 +2,13 @@ open Core
 
 type t = Item.t list
 (** A collection of items. *)
-type error = [ `Parser | `In_channel ]
+
+(* Errors *)
+type error = [ `Parser | `Sexp | `In_channel ]
 
 (* API *)
 
-val read : Path.t -> (t, [> error]) Result.t
+val read : Path.t -> (t, [> `In_channel | `Parser | `Sexp ]) Result.t
 (** Read the full collection of items from a file. *)
 
 val write : Path.t -> t -> unit

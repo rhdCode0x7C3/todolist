@@ -24,7 +24,7 @@ let is_valid t =
       | [] -> Ok t
       | hd :: tl ->
           if not (String.equal hd "." || String.equal hd "..") then
-            is_well_formed_inner tl (* is_well_formed_inner tl *)
+            is_well_formed_inner tl
           else Error (`Well_formed t)
     in
     is_well_formed_inner parts
