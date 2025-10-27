@@ -4,11 +4,20 @@ type t = string [@@deriving sexp, compare]
 
 (* Errors *)
 type error =
-  [ `Write_permissions of string
-  | `Read_permissions of string
-  | `Non_existent of string
+  [ `Write_permissions of t
+  | `Read_permissions of t
+  | `Non_existent of t
   | `Root
-  | `Well_formed of string ]
+  | `Well_formed of t ]
+
+let error_to_string = function
+  | `Write_permissions p ->
+      Printf.sprintf "You do not have write permissions at %s." p
+  | `Read_permissions p ->
+      Printf.sprintf "You do not have read permissions at %s." p
+  | `Non_existent p -> Printf.sprintf "The path %s does not exist," p
+  | `Root -> "Couldn't find a valid path - reached the root directory."
+  | `Well_formed p -> Printf.sprintf "The path %s is not well-formed." p
 
 (* Test & debug *)
 let pp fmt t = Sexp.pp_hum fmt (sexp_of_t t)

@@ -4,11 +4,18 @@ type t = Item.t list
 (** A collection of items. *)
 
 (* Errors *)
-type error = [ `Parser | `Sexp | `In_channel ]
+type error = [ `Parser of Path.t | `Sexp of Path.t | `In_channel of Path.t ]
+
+val error_to_string : [<error] -> string
 
 (* API *)
 
-val read : Path.t -> (t, [> `In_channel | `Parser | `Sexp ]) Result.t
+val read : Path.t ->
+( t,
+  [> `In_channel of Path.t
+  | `Parser of Path.t
+  | `Sexp of Path.t ] )
+Result.t
 (** Read the full collection of items from a file. *)
 
 val write : Path.t -> t -> unit
