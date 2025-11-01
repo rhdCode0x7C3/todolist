@@ -3,15 +3,15 @@ open Core
 type t = Item.t list [@@deriving sexp]
 
 (* Errors *)
-type error = [ `Parser of Path.t | `Sexp of Path.t | `In_channel of Path.t ]
+type error = Parser of Path.t | Sexp of Path.t | In_channel of Path.t
 
 let error_to_string = function
-  | `Parser p ->
+  | Parser p ->
       Printf.sprintf "Failed to parse the file at %s" (Path.to_string p)
-  | `Sexp p ->
+  | Sexp p ->
       Printf.sprintf "The file at %s does not contain a valid s-expression"
         (Path.to_string p)
-  | `In_channel p ->
+  | In_channel p ->
       Printf.sprintf "Failed to open an input channel at %s" (Path.to_string p)
 
 (* Default collection which loads if no collection is found at Path.path *)
@@ -30,12 +30,10 @@ let read path =
     | exception _ -> Ok default_list
   in
   let sexp ic =
-    match Sexp.input_sexp ic with
-    | a -> Ok a
-    | exception _ -> Error (`Sexp path)
+    match Sexp.input_sexp ic with a -> Ok a | exception _ -> Error (Sexp path)
   in
   let collection sexp =
-    match t_of_sexp sexp with t -> Ok t | exception _ -> Error (`Parser path)
+    match t_of_sexp sexp with t -> Ok t | exception _ -> Error (Parser path)
   in
   let open Result in
   let parse ic = sexp ic >>= collection in

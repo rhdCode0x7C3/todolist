@@ -1,20 +1,35 @@
 open Core
 
 type t = Collection.t * Path.t
-type error = [ `Load | `Save of Path.t ]
+
+type load_error =
+  | PathError of Path.error
+  | CollectionError of Collection.error
+  | Other
+
+type save_error =
+  | PathError of Path.error
+  | CollectionError of Collection.error
+
+type error = Load of load_error | Save of save_error
 
 let error_to_string = function
-  | `Load -> "Failed to load."
-  | `Save p -> Printf.sprintf "Failed to save %s" (Path.to_string p)
+  | Load _ -> "Failed to load."
+  | Save _ -> "Failed to save"
 
 let load ?(path = Config.get.data_path) () =
   let open Result in
+  let open Result.Let_syntax in
   match path with
-  | Some path ->
-      let collection = Path.is_valid path >>= Collection.read in
-      let col_path = map collection ~f:(fun c -> (c, path)) in
-      col_path
-  | None -> Error `Load
+  | Some p ->
+      let%bind p =
+        Path.is_valid p |> map_error ~f:(fun e -> Load (PathError e))
+      in
+      let%bind c =
+        Collection.read p |> map_error ~f:(fun e -> Load (CollectionError e))
+      in
+      Ok (c, p)
+  | None -> Error (Load Other)
 
 let save t =
   let c, p = t in
