@@ -18,4 +18,4 @@ val error_to_string : error -> string
 
 val load : ?path:Path.t option -> unit -> ( t, error) Result.t
 
-val save : t -> unit
+val save : t -> (unit, error) Result.t

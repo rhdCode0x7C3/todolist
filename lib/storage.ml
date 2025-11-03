@@ -32,5 +32,10 @@ let load ?(path = Config.get.data_path) () =
   | None -> Error (Load Other)
 
 let save t =
+  let open Result in
+  let open Result.Let_syntax in
   let c, p = t in
-  Collection.write p c
+  let%bind res =
+    Collection.write p c |> map_error ~f:(fun e -> Save (CollectionError e))
+  in
+  Ok res

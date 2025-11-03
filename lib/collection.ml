@@ -3,7 +3,7 @@ open Core
 type t = Item.t list [@@deriving sexp]
 
 (* Errors *)
-type error = Parser of Path.t | Sexp of Path.t | In_channel of Path.t
+type error = Parser of Path.t | Sexp of Path.t | File_io of Path.t
 
 let error_to_string = function
   | Parser p ->
@@ -11,7 +11,7 @@ let error_to_string = function
   | Sexp p ->
       Printf.sprintf "The file at %s does not contain a valid s-expression"
         (Path.to_string p)
-  | In_channel p ->
+  | File_io p ->
       Printf.sprintf "Failed to open an input channel at %s" (Path.to_string p)
 
 (* Default collection which loads if no collection is found at Path.path *)
@@ -40,12 +40,14 @@ let read path =
   ic (fun ic -> parse ic) path
 
 let write path collection =
-  let path = Path.to_string path in
-  let parent_dir = Filename.dirname path in
+  let p_str = Path.to_string path in
+  let parent_dir = Filename.dirname p_str in
   Core_unix.mkdir_p parent_dir;
-  let oc = Out_channel.create path in
+  let oc = Out_channel.create p_str in
   let sexp = sexp_of_t collection in
   Sexplib.Sexp.output_hum oc sexp;
-  Out_channel.close oc
+  match Out_channel.close oc with
+  | () -> Ok ()
+  | exception _ -> Error (File_io path)
 
 let add item collection = item :: collection
